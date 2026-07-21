@@ -5,9 +5,9 @@ export const findUserByEmail = async (email) => {
     return result.rows[0] || null; 
 };
 
-export const createUsersRecordInDB = async (name, email, password) => {
-    const result = await pool.query(`INSERT INTO users(name, email, password) VALUES($1, $2, $3) RETURNING name, email`,
-        [name, email, password]);
+export const createUsersRecordInDB = async (name, email, password_hash) => {
+    const result = await pool.query(`INSERT INTO users(name, email, password_hash) VALUES($1, $2, $3) RETURNING name, email`,
+        [name, email, password_hash]);
 
     return result.rows[0];
 };
